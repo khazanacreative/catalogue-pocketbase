@@ -1,10 +1,15 @@
 # catalogue-pocketbase
 
-Pocketbase backend repository for the catalogue-sheet application.
+Standalone Pocketbase backend server written in Go.
 
 ## Overview
 
-This repository contains the Pocketbase server configuration and setup for the catalogue-sheet application, replacing Google Sheets as the CMS.
+This repository contains a standalone Pocketbase server setup that can be used as a CMS backend for any application. Pocketbase is an open-source backend that includes:
+
+- embedded database (_SQLite_) with **realtime subscriptions**
+- built-in **files and users management**
+- convenient **Admin dashboard UI**
+- and simple **REST-ish API**
 
 ## Quick Start
 
@@ -115,14 +120,6 @@ catalogue-pocketbase/
 ├── README.md           # This file
 └── .gitignore          # Git ignore rules
 ```
-
-## Integration with catalogue-sheet
-
-The catalogue-sheet application (at https://github.com/khazanacreative/catalogue-sheet) connects to this Pocketbase instance using the `pocketbaseService` module.
-
-Configure the frontend with:
-- `VITE_POCKETBASE_URL`: Your Pocketbase server URL
-- `VITE_POCKETBASE_COLLECTION`: Usually "posts"
 
 ## License
 

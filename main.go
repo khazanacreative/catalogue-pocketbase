@@ -9,7 +9,7 @@ import (
 
 // @title Catalogue Pocketbase API
 // @version 1.0
-// @description Pocketbase backend for catalogue-sheet application
+// @description Standalone Pocketbase backend server
 // @termsOfService https://khazanacreative.com
 
 // @contact.name API Support
