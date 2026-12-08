@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/pocketbase/pocketbase"
+	"github.com/pocketbase/pocketbase/core"
 )
 
 // @title Catalogue Pocketbase API
@@ -23,12 +24,12 @@ func main() {
 	app := pocketbase.New()
 
 	// Default health check route
-	app.OnServe().Add(func(se *pocketbase.ServeEvent) error {
-		http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-			w.Write([]byte(`{"status": "ok"}`))
+	app.OnServe().BindFunc(func(se *core.ServeEvent) error {
+		se.Router.GET("/health", func(e *core.RequestEvent) error {
+			return e.JSON(http.StatusOK, map[string]string{"status": "ok"})
 		})
 
-		return nil
+		return se.Next()
 	})
 
 	log.Println("Starting Pocketbase server...")

@@ -7,9 +7,6 @@ pocketbase
 *.so
 *.dylib
 
-# Module lock file (if needed)
-go.sum
-
 # Docker context
 Dockerfile.context
 
