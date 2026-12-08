@@ -9,7 +9,7 @@ export interface GPost {
   author: string;
 }
 
-const POCKETBASE_URL = import.meta.env.VITE_POcketBASE_URL || "http://127.0.0.1:8090";
+const POCKETBASE_URL = import.meta.env.VITE_POCKETBASE_URL || "http://127.0.0.1:8090";
 const PB_COLLECTION = import.meta.env.VITE_POCKETBASE_COLLECTION || "posts";
 
 export const pocketbaseService = {
