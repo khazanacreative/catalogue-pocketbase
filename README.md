@@ -39,7 +39,11 @@ Pocketbase will be available at: http://localhost:8090
 
 ### Option 3: Deploy to Vercel
 
-See DEPLOYMENT.md for Vercel deployment instructions.
+The repository's root `vercel.json` builds and serves the Vite frontend.
+Set `VITE_POCKETBASE_URL` in the Vercel project environment to the URL of a
+separately hosted PocketBase backend. PocketBase uses a local SQLite database,
+so host the backend on a service with persistent storage rather than relying
+on Vercel's ephemeral filesystem.
 
 ## Administration
 
