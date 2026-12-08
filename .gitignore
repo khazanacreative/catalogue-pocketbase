@@ -1,0 +1,17 @@
+# Binary executables
+pocketbase
+
+# OS generated files
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Module lock file (if needed)
+go.sum
+
+# Docker context
+Dockerfile.context
+
+# Environment variables (keep secret!)
+.env
