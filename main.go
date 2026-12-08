@@ -2,7 +2,9 @@ package main
 
 import (
 	"log"
+	"net"
 	"net/http"
+	"os"
 
 	"github.com/pocketbase/pocketbase"
 	"github.com/pocketbase/pocketbase/core"
@@ -31,6 +33,10 @@ func main() {
 
 		return se.Next()
 	})
+
+	if port := os.Getenv("PORT"); port != "" {
+		app.RootCmd.SetArgs([]string{"serve", "--http", net.JoinHostPort("0.0.0.0", port)})
+	}
 
 	log.Println("Starting Pocketbase server...")
 	if err := app.Start(); err != nil {
